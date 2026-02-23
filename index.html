@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recruit-AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 40px;
+      max-width: 800px;
+      margin: auto;
+    }
+    h1 {
+      color: #1e3a8a;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      margin-bottom: 20px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #1e3a8a;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .score {
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Recruit-AI</h1>
+
+<label>Job Description</label>
+<textarea id="jd"></textarea>
+
+<label>Candidate Resume</label>
+<textarea id="resume"></textarea>
+
+<button onclick="evaluateCandidate()">Evaluate Candidate</button>
+
+<div class="result" id="result" style="display:none;">
+  <div class="score">Score: <span id="score"></span></div>
+  <p><strong>Strengths:</strong> <span id="strengths"></span></p>
+  <p><strong>Risks:</strong> <span id="risks"></span></p>
+  <p><strong>Recommendation:</strong> <span id="recommendation"></span></p>
+</div>
+
+<script>
+async function evaluateCandidate() {
+
+  const job_description = document.getElementById("jd").value;
+  const resume = document.getElementById("resume").value;
+
+  const response = await fetch("PASTE_YOUR_N8N_WEBHOOK_URL_HERE", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      job_description,
+      resume
+    })
+  });
+
+  const data = await response.json();
+
+  document.getElementById("score").innerText = data.score;
+  document.getElementById("strengths").innerText = data.strengths;
+  document.getElementById("risks").innerText = data.risks;
+  document.getElementById("recommendation").innerText = data.recommendation;
+
+  document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
