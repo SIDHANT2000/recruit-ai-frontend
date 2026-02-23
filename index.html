@@ -68,7 +68,7 @@ async function evaluateCandidate() {
   const job_description = document.getElementById("jd").value;
   const resume = document.getElementById("resume").value;
 
-  const response = await fetch("PASTE_YOUR_N8N_WEBHOOK_URL_HERE", {
+  const response = await fetch("https://sidhant-kr.app.n8n.cloud/webhook/recruit-ai-evaluate", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
